@@ -1,0 +1,355 @@
+:root {
+  --bg: #0a0d12;
+  --bg-glow: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(242, 166, 73, 0.08), transparent);
+  --panel: #12161d;
+  --panel-raised: #171c25;
+  --line: #232a35;
+  --line-bright: #333c4a;
+  --ink: #e8ecf1;
+  --muted: #7d8896;
+  --signal: #f2a649;
+  --signal-dim: #7a5726;
+  --signal-glow: rgba(242, 166, 73, 0.35);
+  --danger: #e8836a;
+  --danger-bg: #241611;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: var(--bg-glow);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  position: relative;
+}
+
+.header-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--signal);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.header-eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px 2px var(--signal-glow);
+}
+
+.header-title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.header-sub {
+  margin: 12px 0 0;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ---------- panels ---------- */
+
+.main {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+/* ---------- dropzone ---------- */
+
+.dropzone {
+  position: relative;
+  overflow: hidden;
+  border: 1px dashed var(--line-bright);
+  border-radius: 9px;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #0d1117;
+  padding: 16px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(242, 166, 73, 0.06), transparent);
+  transform: translateY(-100%);
+  animation: sweep 1.6s ease-out 0.2s 1;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.dropzone:hover {
+  border-color: var(--line-bright);
+  background: #0f141b;
+}
+
+.dropzone:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.dropzone-active {
+  border-color: var(--signal);
+  background: #16130c;
+}
+
+.dropzone-empty {
+  text-align: center;
+}
+
+.dropzone-line {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.dropzone-hint {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 6px;
+  display: block;
+  filter: brightness(0.95) contrast(1.05);
+}
+
+.filename {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+/* ---------- buttons ---------- */
+
+.actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 15px;
+  padding: 11px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: filter 0.15s ease, background 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--signal);
+  color: #1a1206;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-primary:disabled {
+  background: #3a3630;
+  color: #7a756c;
+  cursor: not-allowed;
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.btn-quiet:hover {
+  border-color: var(--line-bright);
+  color: var(--ink);
+}
+
+.error {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid #5c3427;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- result ---------- */
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.verdict-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.verdict-class {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #fff;
+}
+
+.verdict-confidence {
+  color: var(--signal);
+  font-size: 14px;
+}
+
+.bars {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 56px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.bar-track {
+  height: 8px;
+  background: #1c2129;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--signal-dim), var(--signal));
+}
+
+.bar-value {
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- heatmap (the hero moment) ---------- */
+
+.heatmap {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.heatmap-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.heatmap-frame {
+  position: relative;
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--panel-raised);
+  box-shadow: 0 0 0 1px var(--line), 0 0 48px -12px var(--signal-glow);
+}
+
+.heatmap-img {
+  max-width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.heatmap-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  margin-top: 32px;
+}
+
+.disclaimer {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .bar-row {
+    grid-template-columns: 96px 1fr 48px;
+    font-size: 13px;
+  }
+}
