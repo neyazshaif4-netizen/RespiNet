@@ -1,8 +1,8 @@
 :root {
   --bg: #0a0d12;
   --bg-glow: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(242, 166, 73, 0.08), transparent);
-  --panel: #12161d;
-  --panel-raised: #171c25;
+  --panel: rgba(18, 22, 29, 0.85);
+  --panel-raised: rgba(23, 28, 37, 0.9);
   --line: #232a35;
   --line-bright: #333c4a;
   --ink: #e8ecf1;
@@ -21,14 +21,26 @@
 body {
   margin: 0;
   background: var(--bg);
-  background-image: var(--bg-glow);
-  background-repeat: no-repeat;
   color: var(--ink);
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Neural Background styling */
+.neural-bg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  opacity: 0.35; /* Faded effect */
+  pointer-events: none; /* Prevents background from intercepting clicks */
+  overflow: hidden;
+}
+
 .app {
+  position: relative;
+  z-index: 1; /* Keeps UI clickable and on top */
   max-width: 660px;
   margin: 0 auto;
   padding: 56px 20px 72px;
@@ -86,6 +98,7 @@ body {
 
 .panel {
   background: var(--panel);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 22px;
@@ -103,7 +116,7 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background: #0d1117;
+  background: rgba(13, 17, 23, 0.7);
   padding: 16px;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -125,7 +138,7 @@ body {
 
 .dropzone:hover {
   border-color: var(--line-bright);
-  background: #0f141b;
+  background: rgba(15, 20, 27, 0.85);
 }
 
 .dropzone:focus-visible {
@@ -292,7 +305,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- heatmap (the hero moment) ---------- */
+/* ---------- heatmap ---------- */
 
 .heatmap {
   margin-top: 26px;
